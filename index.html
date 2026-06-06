@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#c1402f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Table Mandarin">
+<title>Table Mandarin · Menu & Market Flashcards</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23c1402f'/%3E%3Ctext x='50' y='70' font-size='58' text-anchor='middle' fill='%23fbf6ec' font-family='serif'%3E%E9%A4%90%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f1e7d6; --bg2:#ece0cb;
+  --paper:#fbf6ec; --paper2:#f6efe0;
+  --ink:#2b2622; --ink-soft:#6f655a; --ink-faint:#9b8f7e;
+  --line:#ddcfb8; --line-soft:#e7dcc7;
+  --red:#c1402f; --red-deep:#9a3022; --red-soft:#e7c4ba;
+  --jade:#3f7d57; --jade-deep:#2f5f41; --jade-soft:#cfe0d2;
+  --gold:#c08a2e;
+  --shadow:rgba(58,42,28,.16);
+  --r:20px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{
+  font-family:"Hanken Grotesk",system-ui,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(120% 80% at 50% -10%, var(--bg) 0%, var(--bg2) 70%, #e3d4ba 100%) fixed;
+  min-height:100dvh;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+}
+.wrap{position:relative;z-index:1;max-width:480px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding:max(18px,env(safe-area-inset-top)) 18px max(20px,env(safe-area-inset-bottom));}
+.screen{display:none;flex:1;flex-direction:column;animation:fade .35s ease}
+.screen.active{display:flex}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------- HOME ---------- */
+.brand{display:flex;align-items:center;gap:13px;margin:8px 0 4px}
+.seal{flex:none;width:54px;height:54px;border-radius:14px;background:linear-gradient(150deg,var(--red),var(--red-deep));
+  display:grid;place-items:center;color:var(--paper);font-family:"Noto Serif SC",serif;font-weight:700;font-size:30px;
+  box-shadow:0 6px 16px rgba(154,48,34,.34), inset 0 1px 0 rgba(255,255,255,.25);transform:rotate(-3deg)}
+.brand h1{font-family:"Fraunces",serif;font-weight:600;font-size:25px;line-height:1.05;margin:0;letter-spacing:.2px}
+.brand p{margin:3px 0 0;font-size:12.5px;color:var(--ink-soft);letter-spacing:.3px}
+
+.streak{margin-left:auto;text-align:right;font-size:11px;color:var(--ink-soft);line-height:1.2}
+.streak b{display:block;font-family:"Fraunces",serif;font-size:22px;color:var(--gold);font-weight:600}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 6px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 10px;text-align:center;box-shadow:0 4px 12px var(--shadow)}
+.stat .num{font-family:"Fraunces",serif;font-weight:600;font-size:30px;line-height:1}
+.stat.due .num{color:var(--red)} .stat.newc .num{color:var(--gold)} .stat.mast .num{color:var(--jade)}
+.stat .lab{font-size:11px;color:var(--ink-soft);margin-top:6px;text-transform:uppercase;letter-spacing:.7px}
+
+.progblock{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 4px 12px var(--shadow)}
+.progblock .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:11px}
+.progblock .top span{font-size:12.5px;color:var(--ink-soft)}
+.progblock .top b{font-family:"Fraunces",serif;font-size:17px}
+.bar{height:13px;border-radius:8px;background:var(--paper2);overflow:hidden;display:flex;border:1px solid var(--line-soft)}
+.bar i{height:100%;display:block;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.bar .b-mast{background:linear-gradient(var(--jade),var(--jade-deep))}
+.bar .b-learn{background:linear-gradient(#e0b24e,var(--gold))}
+.legend{display:flex;gap:16px;margin-top:11px;font-size:11.5px;color:var(--ink-soft);flex-wrap:wrap}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:middle}
+.dot-mast{background:var(--jade)} .dot-learn{background:var(--gold)} .dot-new{background:var(--line)}
+
+.spacer{flex:1}
+.cta{width:100%;border:none;cursor:pointer;font-family:"Fraunces",serif;font-weight:600;font-size:19px;color:var(--paper);
+  background:linear-gradient(150deg,var(--red),var(--red-deep));padding:18px;border-radius:18px;letter-spacing:.3px;
+  box-shadow:0 8px 20px rgba(154,48,34,.32), inset 0 1px 0 rgba(255,255,255,.22);transition:transform .12s, box-shadow .2s;
+  display:flex;align-items:center;justify-content:center;gap:10px}
+.cta:active{transform:translateY(2px) scale(.995)}
+.cta:disabled{background:linear-gradient(150deg,#bdae97,#a99c84);box-shadow:none;cursor:default}
+.cta .pill{background:rgba(255,255,255,.22);border-radius:20px;padding:2px 11px;font-size:14px}
+.caught{text-align:center;color:var(--jade-deep);font-size:14px;margin:8px 0 0;font-weight:600}
+
+.chips{display:flex;gap:10px;margin-top:12px}
+.chip{flex:1;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:14px;padding:12px 8px;
+  font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 3px 9px var(--shadow);transition:transform .12s}
+.chip:active{transform:translateY(1px)}
+.chip:disabled{opacity:.42;cursor:default}
+.chip .ic{font-size:15px}
+
+.toolbar{display:flex;justify-content:center;gap:20px;margin-top:18px;flex-wrap:wrap}
+.tool{background:none;border:none;color:var(--ink-soft);font-size:12.5px;cursor:pointer;font-family:inherit;font-weight:500;
+  padding:6px 4px;border-bottom:1px solid transparent}
+.tool:active{color:var(--red)}
+
+/* settings popover */
+.setrow{display:flex;align-items:center;justify-content:space-between;background:var(--paper);border:1px solid var(--line);
+  border-radius:14px;padding:12px 14px;margin-top:12px;box-shadow:0 3px 9px var(--shadow)}
+.setrow .lab{font-size:13.5px;font-weight:600}
+.setrow .lab small{display:block;font-weight:400;color:var(--ink-soft);font-size:11px;margin-top:2px}
+.stepper{display:flex;align-items:center;gap:12px}
+.stepper button{width:34px;height:34px;border-radius:11px;border:1px solid var(--line);background:var(--paper2);font-size:20px;
+  cursor:pointer;color:var(--ink);display:grid;place-items:center;line-height:1}
+.stepper button:active{background:var(--red-soft)}
+.stepper .val{font-family:"Fraunces",serif;font-size:20px;min-width:30px;text-align:center}
+
+/* ---------- REVIEW ---------- */
+.rtop{display:flex;align-items:center;gap:14px;margin:6px 0 2px}
+.quit{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font-size:18px;color:var(--ink-soft);cursor:pointer;display:grid;place-items:center}
+.quit:active{background:var(--red-soft)}
+.rprog{flex:1;height:9px;border-radius:6px;background:var(--paper2);overflow:hidden;border:1px solid var(--line-soft)}
+.rprog i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--red));transition:width .4s ease;border-radius:6px}
+.rcount{flex:none;font-size:12.5px;color:var(--ink-soft);font-variant-numeric:tabular-nums;min-width:46px;text-align:right}
+.rcount b{font-family:"Fraunces",serif;color:var(--ink);font-size:15px}
+
+.cardzone{flex:1;display:flex;align-items:center;justify-content:center;padding:8px 0}
+.card{width:100%;height:62vh;max-height:430px;min-height:320px;perspective:1600px;cursor:pointer;user-select:none;-webkit-user-select:none}
+.card-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,.7,.2,1)}
+.card.flipped .card-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  background:linear-gradient(165deg,var(--paper),var(--paper2));border:1px solid var(--line);border-radius:26px;
+  box-shadow:0 14px 34px var(--shadow), inset 0 1px 0 rgba(255,255,255,.6);padding:24px;overflow:hidden}
+.face::before{content:"";position:absolute;inset:9px;border:1px solid var(--line-soft);border-radius:19px;pointer-events:none}
+.face .corner{position:absolute;top:16px;right:18px;font-family:"Noto Serif SC",serif;color:var(--red-soft);font-size:26px;opacity:.7}
+.front .hanzi{font-family:"Noto Serif SC",serif;font-weight:600;line-height:1;color:var(--ink)}
+.front .hint{position:absolute;bottom:24px;left:0;right:0;font-size:12.5px;color:var(--ink-faint);letter-spacing:1px;text-transform:uppercase}
+.face.back{transform:rotateY(180deg);justify-content:flex-start;overflow-y:auto}
+.back .bk-inner{margin:auto;display:flex;flex-direction:column;align-items:center;width:100%;padding:4px 0}
+.back .bk-hanzi{font-family:"Noto Serif SC",serif;font-size:40px;color:var(--ink-soft);font-weight:400;margin-bottom:4px}
+.back .rule{width:42px;height:3px;border-radius:2px;background:var(--red);margin:8px 0 14px;opacity:.8}
+.back .pinyin{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:600;font-size:31px;color:var(--red-deep);line-height:1.25;padding:0 6px;letter-spacing:.2px}
+.back .english{font-size:18px;color:var(--ink);margin-top:10px;line-height:1.3;padding:0 8px;max-width:92%;font-weight:600}
+.back .tip{margin-top:16px;max-width:94%;background:rgba(193,64,47,.06);border:1px solid var(--line-soft);border-radius:13px;
+  padding:11px 13px;font-size:13.5px;line-height:1.5;color:var(--ink-soft);display:flex;gap:8px;text-align:left}
+.back .tip .tip-ic{flex:none;font-size:14px;line-height:1.5}
+.speak{margin-top:16px;border:1px solid var(--line);background:var(--paper);color:var(--ink-soft);border-radius:30px;
+  padding:9px 18px;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.speak:active{background:var(--red-soft)}
+
+.actions{padding-top:14px;min-height:78px;display:flex;align-items:center}
+.reveal{width:100%;border:none;cursor:pointer;font-family:"Fraunces",serif;font-weight:600;font-size:18px;color:var(--paper);
+  background:linear-gradient(150deg,#5a5048,#3a322c);padding:18px;border-radius:18px;box-shadow:0 8px 18px var(--shadow);transition:transform .12s}
+.reveal:active{transform:translateY(2px)}
+.grade{display:none;width:100%;gap:12px}
+.grade.show{display:flex}
+.gbtn{flex:1;border:none;cursor:pointer;font-family:"Fraunces",serif;font-weight:600;font-size:17px;padding:18px 8px;border-radius:18px;
+  display:flex;flex-direction:column;align-items:center;gap:3px;transition:transform .12s;box-shadow:0 8px 18px var(--shadow)}
+.gbtn small{font-weight:400;font-family:"Hanken Grotesk";font-size:11px;opacity:.8}
+.gbtn:active{transform:translateY(2px)}
+.miss{background:linear-gradient(150deg,#d5604f,var(--red-deep));color:#fff}
+.got{background:linear-gradient(150deg,#4f9069,var(--jade-deep));color:#fff}
+
+/* ---------- DONE ---------- */
+.done{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
+.done .mark{width:96px;height:96px;border-radius:50%;background:linear-gradient(150deg,var(--jade),var(--jade-deep));
+  display:grid;place-items:center;color:#fff;font-size:46px;box-shadow:0 12px 26px rgba(47,95,65,.35);margin-bottom:10px;
+  font-family:"Noto Serif SC",serif}
+.done h2{font-family:"Fraunces",serif;font-weight:600;font-size:27px;margin:6px 0 2px}
+.done .sub{color:var(--ink-soft);font-size:14px;margin-bottom:18px}
+.donestats{display:flex;gap:26px;margin-bottom:30px}
+.donestats div{display:flex;flex-direction:column}
+.donestats .n{font-family:"Fraunces",serif;font-size:30px}
+.donestats .l{font-size:11px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.7px}
+
+.toast{position:fixed;left:50%;bottom:28px;translate:-50% 0;background:var(--ink);color:var(--paper);
+  padding:12px 18px;border-radius:30px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .25s, translate .25s;z-index:30;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.toast.show{opacity:1;translate:-50% -8px}
+.hidden{display:none!important}
+@media(max-width:360px){.brand h1{font-size:22px}.stat .num{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ HOME ============ -->
+  <section id="home" class="screen active">
+    <div class="brand">
+      <div class="seal">餐</div>
+      <div>
+        <h1>Table Mandarin</h1>
+        <p id="brandSub">Menu &amp; market flashcards</p>
+      </div>
+      <div class="streak" id="streakBox" style="display:none">
+        <b id="streakNum">0</b>
+        day streak
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat due"><div class="num" id="stDue">0</div><div class="lab">Due</div></div>
+      <div class="stat newc"><div class="num" id="stNew">0</div><div class="lab">New left</div></div>
+      <div class="stat mast"><div class="num" id="stMast">0</div><div class="lab">Mastered</div></div>
+    </div>
+
+    <div class="progblock">
+      <div class="top"><span>Deck progress</span><b id="prLearned">0 / 300</b></div>
+      <div class="bar"><i class="b-mast" id="barMast" style="width:0"></i><i class="b-learn" id="barLearn" style="width:0"></i></div>
+      <div class="legend">
+        <span><i class="dot-mast"></i>Mastered</span>
+        <span><i class="dot-learn"></i>Learning</span>
+        <span><i class="dot-new"></i>New</span>
+      </div>
+    </div>
+
+    <div id="settingsPanel" class="hidden">
+      <div class="setrow">
+        <div class="lab">New words per day<small>How many fresh cards to introduce daily</small></div>
+        <div class="stepper">
+          <button id="npdMinus">–</button><span class="val" id="npdVal">15</span><button id="npdPlus">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="spacer"></div>
+
+    <button class="cta" id="startBtn"><span>Start studying</span><span class="pill" id="startCount">0</span></button>
+    <div class="caught" id="caughtMsg" style="display:none">✓ You're all caught up for today</div>
+
+    <div class="chips">
+      <button class="chip" id="learnNewChip"><span class="ic">＋</span>Learn 10 new</button>
+      <button class="chip" id="reviewEarlyChip"><span class="ic">↻</span>Review early</button>
+    </div>
+
+    <div class="toolbar">
+      <button class="tool" id="setBtn">⚙ Settings</button>
+      <button class="tool" id="exportBtn">⬆ Back up progress</button>
+      <button class="tool" id="importBtn">⬇ Restore</button>
+      <button class="tool" id="resetBtn">⟲ Reset</button>
+    </div>
+    <input type="file" id="importFile" accept="application/json" class="hidden">
+  </section>
+
+  <!-- ============ REVIEW ============ -->
+  <section id="review" class="screen">
+    <div class="rtop">
+      <button class="quit" id="quitBtn">✕</button>
+      <div class="rprog"><i id="rprogBar" style="width:0"></i></div>
+      <div class="rcount"><b id="rLeft">0</b> left</div>
+    </div>
+
+    <div class="cardzone">
+      <div class="card" id="card">
+        <div class="card-inner">
+          <div class="face front">
+            <div class="corner">字</div>
+            <div class="hanzi" id="frontHanzi">字</div>
+            <div class="hint">Tap to reveal</div>
+          </div>
+          <div class="face back">
+            <div class="corner">译</div>
+            <div class="bk-inner">
+              <div class="bk-hanzi" id="backHanzi">字</div>
+              <div class="rule"></div>
+              <div class="pinyin" id="backPinyin">pīnyīn</div>
+              <div class="english" id="backEnglish">meaning</div>
+              <div class="tip" id="backTip"><span class="tip-ic">💡</span><span id="backTipText">remember</span></div>
+              <button class="speak" id="speakBtn">🔊 Hear it</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="reveal" id="revealBtn">Show answer</button>
+      <div class="grade" id="gradeBtns">
+        <button class="gbtn miss" id="missBtn">Missed<small>see it again soon</small></button>
+        <button class="gbtn got" id="gotBtn">Got it<small>schedule later</small></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DONE ============ -->
+  <section id="doneScreen" class="screen">
+    <div class="done">
+      <div class="mark">完</div>
+      <h2>Session complete</h2>
+      <div class="sub" id="doneSub">Nicely done.</div>
+      <div class="donestats">
+        <div><span class="n" id="dnReviewed">0</span><span class="l">Reviewed</span></div>
+        <div><span class="n" id="dnAcc">0%</span><span class="l">Accuracy</span></div>
+        <div><span class="n" id="dnNew">0</span><span class="l">New learned</span></div>
+      </div>
+      <button class="cta" id="doneHomeBtn" style="max-width:260px"><span>Back home</span></button>
+    </div>
+  </section>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== Vocabulary (injected) ===== */
+const CARDS = [{"hanzi": "米饭", "pinyin": "mǐfàn", "english": "cooked rice", "emoji": "🍚", "tip": "米 = rice grains + 饭 (饣 food radical) = a bowl of cooked rice"}, {"hanzi": "米", "pinyin": "mǐ", "english": "uncooked rice", "emoji": "🌾", "tip": "Pictograph of rice grains on a stalk (the cross marks the grains)"}, {"hanzi": "糯米", "pinyin": "nuòmǐ", "english": "glutinous / sticky rice", "emoji": "🍚", "tip": "糯 = sticky/glutinous + 米 rice = sticky rice"}, {"hanzi": "炒饭", "pinyin": "chǎofàn", "english": "fried rice", "emoji": "🍚", "tip": "炒 = stir-fry (火 fire) + 饭 rice = fried rice"}, {"hanzi": "蛋炒饭", "pinyin": "dàn chǎofàn", "english": "egg fried rice", "emoji": "🍳", "tip": "蛋 egg + 炒 stir-fry + 饭 rice = egg fried rice"}, {"hanzi": "稀饭", "pinyin": "xīfàn", "english": "rice porridge", "emoji": "🥣", "tip": "稀 = thin/watery + 饭 rice = watery rice = porridge"}, {"hanzi": "粥", "pinyin": "zhōu", "english": "congee / porridge", "emoji": "🥣", "tip": "米 rice squeezed between two 弓 'bows' = rice cooked to mush"}, {"hanzi": "面", "pinyin": "miàn", "english": "noodles", "emoji": "🍜", "tip": "Also means 'face/surface'; here it's wheat noodles/flour"}, {"hanzi": "面条", "pinyin": "miàntiáo", "english": "noodles", "emoji": "🍜", "tip": "面 wheat + 条 = long strip = strips of noodle"}, {"hanzi": "拉面", "pinyin": "lāmiàn", "english": "hand-pulled noodles", "emoji": "🍜", "tip": "拉 = to pull + 面 noodle = hand-pulled noodles"}, {"hanzi": "炒面", "pinyin": "chǎomiàn", "english": "fried noodles", "emoji": "🍜", "tip": "炒 stir-fry + 面 noodle = fried noodles"}, {"hanzi": "汤面", "pinyin": "tāngmiàn", "english": "noodle soup", "emoji": "🍜", "tip": "汤 = soup (氵 water) + 面 noodle = noodle soup"}, {"hanzi": "米粉", "pinyin": "mǐfěn", "english": "rice noodles", "emoji": "🍜", "tip": "米 rice + 粉 = fine powder = rice noodles"}, {"hanzi": "河粉", "pinyin": "héfěn", "english": "flat rice noodles", "emoji": "🍜", "tip": "河 = river (flat & wide) + 粉 = wide flat rice noodles"}, {"hanzi": "方便面", "pinyin": "fāngbiànmiàn", "english": "instant noodles", "emoji": "🍜", "tip": "方便 = convenient + 面 noodle = instant noodles"}, {"hanzi": "馒头", "pinyin": "mántou", "english": "plain steamed bun", "emoji": "🍞", "tip": "馒 (饣 food radical) + 头 head = head-shaped steamed bun"}, {"hanzi": "包子", "pinyin": "bāozi", "english": "steamed stuffed bun", "emoji": "🥟", "tip": "包 = to wrap/bundle + 子 = a wrapped, stuffed bun"}, {"hanzi": "花卷", "pinyin": "huājuǎn", "english": "steamed twisted roll", "emoji": "🍞", "tip": "花 flower + 卷 = roll = flower-shaped twisted roll"}, {"hanzi": "饺子", "pinyin": "jiǎozi", "english": "dumplings", "emoji": "🥟", "tip": "饺 (饣 food radical) + 子 = the classic dumpling"}, {"hanzi": "水饺", "pinyin": "shuǐjiǎo", "english": "boiled dumplings", "emoji": "🥟", "tip": "水 water + 饺 dumpling = water-boiled dumplings"}, {"hanzi": "锅贴", "pinyin": "guōtiē", "english": "potstickers", "emoji": "🥟", "tip": "锅 = pan + 贴 = stick to = stuck-to-the-pan = potstickers"}, {"hanzi": "馄饨", "pinyin": "húntun", "english": "wonton", "emoji": "🥟", "tip": "Both carry 饣 the food radical; soft wrappers = wonton"}, {"hanzi": "小笼包", "pinyin": "xiǎolóngbāo", "english": "soup dumplings", "emoji": "🥟", "tip": "小 small + 笼 steamer basket + 包 bun = little-basket buns"}, {"hanzi": "春卷", "pinyin": "chūnjuǎn", "english": "spring roll", "emoji": "🌯", "tip": "春 spring + 卷 roll = spring roll"}, {"hanzi": "面包", "pinyin": "miànbāo", "english": "bread", "emoji": "🍞", "tip": "面 flour + 包 wrap = wrapped flour = bread"}, {"hanzi": "烧饼", "pinyin": "shāobing", "english": "baked sesame flatbread", "emoji": "🫓", "tip": "烧 = to bake (火 fire) + 饼 flatcake = baked flatbread"}, {"hanzi": "油条", "pinyin": "yóutiáo", "english": "fried dough stick", "emoji": "🥖", "tip": "油 oil + 条 strip = oil-fried dough strip"}, {"hanzi": "煎饼", "pinyin": "jiānbing", "english": "savory crepe", "emoji": "🥞", "tip": "煎 = pan-fry (灬 fire dots) + 饼 flatcake = savory crepe"}, {"hanzi": "粽子", "pinyin": "zòngzi", "english": "sticky rice in bamboo leaves", "emoji": "🍙", "tip": "米 rice wrapped in 米/leaves = zongzi"}, {"hanzi": "年糕", "pinyin": "niángāo", "english": "rice cake", "emoji": "🍘", "tip": "年 year + 糕 cake = New-Year (rice) cake"}, {"hanzi": "汤圆", "pinyin": "tāngyuán", "english": "glutinous rice balls", "emoji": "🍡", "tip": "汤 soup + 圆 = round = round balls in soup"}, {"hanzi": "面粉", "pinyin": "miànfěn", "english": "flour", "emoji": "🌾", "tip": "面 wheat + 粉 powder = wheat powder = flour"}, {"hanzi": "玉米", "pinyin": "yùmǐ", "english": "corn", "emoji": "🌽", "tip": "玉 jade + 米 grain = 'jade rice' = corn"}, {"hanzi": "红薯", "pinyin": "hóngshǔ", "english": "sweet potato", "emoji": "🍠", "tip": "红 red + 薯 tuber = red tuber = sweet potato"}, {"hanzi": "土豆", "pinyin": "tǔdòu", "english": "potato", "emoji": "🥔", "tip": "土 earth + 豆 bean = 'earth bean' = potato"}, {"hanzi": "山药", "pinyin": "shānyào", "english": "Chinese yam", "emoji": "🥔", "tip": "山 mountain + 药 medicine = mountain-medicine root = yam"}, {"hanzi": "肉", "pinyin": "ròu", "english": "meat", "emoji": "🍖", "tip": "Pictograph of a slab of ribbed meat"}, {"hanzi": "猪肉", "pinyin": "zhūròu", "english": "pork", "emoji": "🐷", "tip": "猪 pig + 肉 meat = pork"}, {"hanzi": "牛肉", "pinyin": "niúròu", "english": "beef", "emoji": "🐮", "tip": "牛 ox (note the horns on top) + 肉 meat = beef"}, {"hanzi": "羊肉", "pinyin": "yángròu", "english": "lamb / mutton", "emoji": "🐑", "tip": "羊 sheep/goat (horns) + 肉 meat = lamb/mutton"}, {"hanzi": "鸡", "pinyin": "jī", "english": "chicken", "emoji": "🐔", "tip": "A bird (鸟-family) read 'jī' = chicken"}, {"hanzi": "鸡肉", "pinyin": "jīròu", "english": "chicken meat", "emoji": "🐔", "tip": "鸡 chicken + 肉 meat = chicken meat"}, {"hanzi": "鸭", "pinyin": "yā", "english": "duck", "emoji": "🦆", "tip": "甲 (jiǎ sound) + 鸟 bird = duck"}, {"hanzi": "鸭肉", "pinyin": "yāròu", "english": "duck meat", "emoji": "🦆", "tip": "鸭 duck + 肉 meat = duck meat"}, {"hanzi": "鸡腿", "pinyin": "jītuǐ", "english": "chicken drumstick", "emoji": "🍗", "tip": "鸡 chicken + 腿 leg = drumstick"}, {"hanzi": "鸡翅", "pinyin": "jīchì", "english": "chicken wings", "emoji": "🍗", "tip": "鸡 chicken + 翅 wing = chicken wings"}, {"hanzi": "鸡胸", "pinyin": "jīxiōng", "english": "chicken breast", "emoji": "🍗", "tip": "鸡 chicken + 胸 chest = chicken breast"}, {"hanzi": "排骨", "pinyin": "páigǔ", "english": "pork ribs", "emoji": "🍖", "tip": "排 row + 骨 bone = a row of bones = ribs"}, {"hanzi": "五花肉", "pinyin": "wǔhuāròu", "english": "pork belly", "emoji": "🥓", "tip": "五花 = 'five-flowered' (layered) + 肉 meat = pork belly"}, {"hanzi": "牛排", "pinyin": "niúpái", "english": "steak", "emoji": "🥩", "tip": "牛 cow + 排 slab = a slab of beef = steak"}, {"hanzi": "火腿", "pinyin": "huǒtuǐ", "english": "ham", "emoji": "🍖", "tip": "火 fire + 腿 leg = 'fire leg' (cured) = ham"}, {"hanzi": "香肠", "pinyin": "xiāngcháng", "english": "sausage", "emoji": "🌭", "tip": "香 fragrant + 肠 casing/intestine = sausage"}, {"hanzi": "腊肠", "pinyin": "làcháng", "english": "cured sausage", "emoji": "🌭", "tip": "腊 cured (winter-preserved) + 肠 casing = cured sausage"}, {"hanzi": "培根", "pinyin": "péigēn", "english": "bacon", "emoji": "🥓", "tip": "'péi-gēn' simply sounds like English 'bacon'"}, {"hanzi": "肉丝", "pinyin": "ròusī", "english": "shredded meat", "emoji": "🍖", "tip": "肉 meat + 丝 silk thread = thin shreds of meat"}, {"hanzi": "肉片", "pinyin": "ròupiàn", "english": "sliced meat", "emoji": "🍖", "tip": "肉 meat + 片 slice = sliced meat"}, {"hanzi": "肉末", "pinyin": "ròumò", "english": "minced meat", "emoji": "🍖", "tip": "肉 meat + 末 = bits/powder = minced meat"}, {"hanzi": "肉丸", "pinyin": "ròuwán", "english": "meatball", "emoji": "🧆", "tip": "肉 meat + 丸 = pellet/ball = meatball"}, {"hanzi": "牛肚", "pinyin": "niúdǔ", "english": "beef tripe", "emoji": "🐮", "tip": "牛 cow + 肚 belly/stomach = beef tripe"}, {"hanzi": "鱼", "pinyin": "yú", "english": "fish", "emoji": "🐟", "tip": "Pictograph: head, scaly body, tail = fish"}, {"hanzi": "虾", "pinyin": "xiā", "english": "shrimp", "emoji": "🦐", "tip": "虫 (critter radical) + 下 (xià sound) = shrimp"}, {"hanzi": "虾仁", "pinyin": "xiārén", "english": "shelled shrimp", "emoji": "🦐", "tip": "虾 shrimp + 仁 = kernel/peeled = shelled shrimp"}, {"hanzi": "鱼丸", "pinyin": "yúwán", "english": "fish ball", "emoji": "🍥", "tip": "鱼 fish + 丸 ball = fish ball"}, {"hanzi": "龙虾", "pinyin": "lóngxiā", "english": "lobster", "emoji": "🦞", "tip": "龙 dragon + 虾 shrimp = 'dragon shrimp' = lobster"}, {"hanzi": "螃蟹", "pinyin": "pángxiè", "english": "crab", "emoji": "🦀", "tip": "Both carry 虫 the critter radical; pinch! = crab"}, {"hanzi": "鱿鱼", "pinyin": "yóuyú", "english": "squid", "emoji": "🦑", "tip": "鱼 fish radical + 尤 (yóu sound) = squid"}, {"hanzi": "章鱼", "pinyin": "zhāngyú", "english": "octopus", "emoji": "🐙", "tip": "章 (zhāng) + 鱼 fish = octopus"}, {"hanzi": "蛤蜊", "pinyin": "gélí", "english": "clam", "emoji": "🐚", "tip": "Both carry 虫 the critter radical = clam"}, {"hanzi": "扇贝", "pinyin": "shànbèi", "english": "scallop", "emoji": "🐚", "tip": "扇 fan + 贝 shell = fan-shaped shell = scallop"}, {"hanzi": "牡蛎", "pinyin": "mǔlì", "english": "oyster", "emoji": "🦪", "tip": "虫 critter radical; clings to rocks = oyster"}, {"hanzi": "海带", "pinyin": "hǎidài", "english": "kelp", "emoji": "🌿", "tip": "海 sea + 带 ribbon/belt = sea-ribbon = kelp"}, {"hanzi": "紫菜", "pinyin": "zǐcài", "english": "laver seaweed", "emoji": "🌿", "tip": "紫 purple + 菜 veg = purple sea-vegetable = laver"}, {"hanzi": "海鲜", "pinyin": "hǎixiān", "english": "seafood", "emoji": "🦐", "tip": "海 sea + 鲜 fresh = sea-fresh = seafood"}, {"hanzi": "三文鱼", "pinyin": "sānwényú", "english": "salmon", "emoji": "🍣", "tip": "三文 sounds like 'salmon' + 鱼 fish"}, {"hanzi": "金枪鱼", "pinyin": "jīnqiāngyú", "english": "tuna", "emoji": "🐟", "tip": "金枪 'gold spear' + 鱼 fish = torpedo-shaped tuna"}, {"hanzi": "鸡蛋", "pinyin": "jīdàn", "english": "egg", "emoji": "🥚", "tip": "鸡 chicken + 蛋 egg = chicken egg"}, {"hanzi": "蛋", "pinyin": "dàn", "english": "egg", "emoji": "🥚", "tip": "虫 at the base; the thing a creature lays = egg"}, {"hanzi": "咸蛋", "pinyin": "xiándàn", "english": "salted egg", "emoji": "🥚", "tip": "咸 salty + 蛋 egg = salted egg"}, {"hanzi": "皮蛋", "pinyin": "pídàn", "english": "century egg", "emoji": "🥚", "tip": "皮 skin/leather + 蛋 egg = 'leathery' century egg"}, {"hanzi": "豆腐", "pinyin": "dòufu", "english": "tofu", "emoji": "🫘", "tip": "豆 bean + 腐 = curdled/fermented = bean curd = tofu"}, {"hanzi": "豆干", "pinyin": "dòugān", "english": "firm / dried tofu", "emoji": "🫘", "tip": "豆 bean + 干 dry = dried/firm tofu"}, {"hanzi": "豆皮", "pinyin": "dòupí", "english": "tofu skin", "emoji": "🫘", "tip": "豆 bean + 皮 skin = tofu skin"}, {"hanzi": "腐竹", "pinyin": "fǔzhú", "english": "dried beancurd sticks", "emoji": "🫘", "tip": "腐 (from 豆腐) + 竹 bamboo = bamboo-stick beancurd"}, {"hanzi": "豆浆", "pinyin": "dòujiāng", "english": "soy milk", "emoji": "🥛", "tip": "豆 bean + 浆 = thick liquid (氵 water) = soy milk"}, {"hanzi": "菜", "pinyin": "cài", "english": "vegetable / dish", "emoji": "🥬", "tip": "艹 grass + 采 to pick = picked greens = vegetable/dish"}, {"hanzi": "蔬菜", "pinyin": "shūcài", "english": "vegetables", "emoji": "🥬", "tip": "蔬 + 菜, both with 艹 grass = vegetables"}, {"hanzi": "青菜", "pinyin": "qīngcài", "english": "green vegetables", "emoji": "🥬", "tip": "青 green + 菜 veg = green vegetables"}, {"hanzi": "白菜", "pinyin": "báicài", "english": "Chinese cabbage", "emoji": "🥬", "tip": "白 white + 菜 veg = white cabbage"}, {"hanzi": "大白菜", "pinyin": "dàbáicài", "english": "napa cabbage", "emoji": "🥬", "tip": "大 big + 白菜 cabbage = big napa cabbage"}, {"hanzi": "小白菜", "pinyin": "xiǎobáicài", "english": "bok choy", "emoji": "🥬", "tip": "小 small + 白菜 cabbage = small cabbage = bok choy"}, {"hanzi": "卷心菜", "pinyin": "juǎnxīncài", "english": "cabbage", "emoji": "🥬", "tip": "卷 roll + 心 heart + 菜 = rolled-heart veg = cabbage"}, {"hanzi": "菠菜", "pinyin": "bōcài", "english": "spinach", "emoji": "🥬", "tip": "艹 grass + 波 (bō sound) = spinach"}, {"hanzi": "生菜", "pinyin": "shēngcài", "english": "lettuce", "emoji": "🥬", "tip": "生 raw + 菜 veg = the eaten-raw veg = lettuce"}, {"hanzi": "芹菜", "pinyin": "qíncài", "english": "celery", "emoji": "🥬", "tip": "艹 grass + 斤 (qín sound) = celery"}, {"hanzi": "韭菜", "pinyin": "jiǔcài", "english": "Chinese chives", "emoji": "🌿", "tip": "Pictograph of chives growing from the soil"}, {"hanzi": "空心菜", "pinyin": "kōngxīncài", "english": "water spinach", "emoji": "🥬", "tip": "空心 = hollow-stemmed + 菜 veg = water spinach"}, {"hanzi": "油菜", "pinyin": "yóucài", "english": "choy sum", "emoji": "🥬", "tip": "油 oil + 菜 veg = oil-seed greens (choy sum)"}, {"hanzi": "西兰花", "pinyin": "xīlánhuā", "english": "broccoli", "emoji": "🥦", "tip": "西 west + 兰 + 花 flower = 'western flower' = broccoli"}, {"hanzi": "花菜", "pinyin": "huācài", "english": "cauliflower", "emoji": "🥦", "tip": "花 flower + 菜 veg = the flowering veg = cauliflower"}, {"hanzi": "胡萝卜", "pinyin": "húluóbo", "english": "carrot", "emoji": "🥕", "tip": "胡 'foreign' + 萝卜 radish = the orange radish = carrot"}, {"hanzi": "萝卜", "pinyin": "luóbo", "english": "radish / daikon", "emoji": "🥕", "tip": "Both with 艹 grass; the long root = radish/daikon"}, {"hanzi": "白萝卜", "pinyin": "báiluóbo", "english": "white radish", "emoji": "🥕", "tip": "白 white + 萝卜 radish = white radish"}, {"hanzi": "黄瓜", "pinyin": "huángguā", "english": "cucumber", "emoji": "🥒", "tip": "黄 yellow + 瓜 melon/gourd = cucumber"}, {"hanzi": "冬瓜", "pinyin": "dōngguā", "english": "winter melon", "emoji": "🍈", "tip": "冬 winter + 瓜 gourd = winter melon"}, {"hanzi": "南瓜", "pinyin": "nánguā", "english": "pumpkin", "emoji": "🎃", "tip": "南 south + 瓜 gourd = pumpkin"}, {"hanzi": "苦瓜", "pinyin": "kǔguā", "english": "bitter melon", "emoji": "🥒", "tip": "苦 bitter + 瓜 gourd = bitter melon"}, {"hanzi": "丝瓜", "pinyin": "sīguā", "english": "loofah squash", "emoji": "🥒", "tip": "丝 silk threads + 瓜 gourd = fibrous loofah squash"}, {"hanzi": "茄子", "pinyin": "qiézi", "english": "eggplant", "emoji": "🍆", "tip": "艹 grass + 加 (jiā sound) = eggplant"}, {"hanzi": "番茄", "pinyin": "fānqié", "english": "tomato", "emoji": "🍅", "tip": "番 'foreign' + 茄 eggplant = foreign eggplant = tomato"}, {"hanzi": "西红柿", "pinyin": "xīhóngshì", "english": "tomato", "emoji": "🍅", "tip": "西 western + 红 red + 柿 persimmon = 'red western persimmon'"}, {"hanzi": "辣椒", "pinyin": "làjiāo", "english": "chili pepper", "emoji": "🌶️", "tip": "辣 spicy + 椒 pepper = chili pepper"}, {"hanzi": "青椒", "pinyin": "qīngjiāo", "english": "green bell pepper", "emoji": "🫑", "tip": "青 green + 椒 pepper = green bell pepper"}, {"hanzi": "甜椒", "pinyin": "tiánjiāo", "english": "bell pepper", "emoji": "🫑", "tip": "甜 sweet + 椒 pepper = sweet bell pepper"}, {"hanzi": "洋葱", "pinyin": "yángcōng", "english": "onion", "emoji": "🧅", "tip": "洋 foreign + 葱 onion = 'foreign onion' = onion"}, {"hanzi": "葱", "pinyin": "cōng", "english": "scallion", "emoji": "🌿", "tip": "艹 grass + 总 (cōng sound) = scallion"}, {"hanzi": "蒜", "pinyin": "suàn", "english": "garlic", "emoji": "🧄", "tip": "艹 grass radical; the pungent bulb = garlic"}, {"hanzi": "大蒜", "pinyin": "dàsuàn", "english": "garlic", "emoji": "🧄", "tip": "大 big + 蒜 garlic = the garlic bulb"}, {"hanzi": "姜", "pinyin": "jiāng", "english": "ginger", "emoji": "🫚", "tip": "'jiāng' = ginger (also a surname); the pungent root"}, {"hanzi": "生姜", "pinyin": "shēngjiāng", "english": "fresh ginger", "emoji": "🫚", "tip": "生 fresh + 姜 ginger = fresh ginger"}, {"hanzi": "豆芽", "pinyin": "dòuyá", "english": "bean sprouts", "emoji": "🌱", "tip": "豆 bean + 芽 sprout = bean sprouts"}, {"hanzi": "豆角", "pinyin": "dòujiǎo", "english": "green beans", "emoji": "🫛", "tip": "豆 bean + 角 horn = horn-shaped pods = green beans"}, {"hanzi": "四季豆", "pinyin": "sìjìdòu", "english": "string beans", "emoji": "🫛", "tip": "四季 = four seasons + 豆 bean = year-round string beans"}, {"hanzi": "毛豆", "pinyin": "máodòu", "english": "edamame", "emoji": "🫛", "tip": "毛 fuzzy/hairy + 豆 bean = fuzzy pods = edamame"}, {"hanzi": "豌豆", "pinyin": "wāndòu", "english": "peas", "emoji": "🫛", "tip": "豆 bean + 豌 (wān sound) = peas"}, {"hanzi": "蘑菇", "pinyin": "mógu", "english": "mushroom", "emoji": "🍄", "tip": "Both with 艹 grass; the cap fungus = mushroom"}, {"hanzi": "香菇", "pinyin": "xiānggū", "english": "shiitake mushroom", "emoji": "🍄", "tip": "香 fragrant + 菇 mushroom = shiitake"}, {"hanzi": "木耳", "pinyin": "mù'ěr", "english": "wood ear fungus", "emoji": "🍄", "tip": "木 wood + 耳 ear = ear-shaped 'wood ear' fungus"}, {"hanzi": "金针菇", "pinyin": "jīnzhēngū", "english": "enoki mushroom", "emoji": "🍄", "tip": "金针 = gold needles + 菇 mushroom = needle-thin enoki"}, {"hanzi": "竹笋", "pinyin": "zhúsǔn", "english": "bamboo shoots", "emoji": "🎍", "tip": "竹 bamboo + 笋 shoot = bamboo shoots"}, {"hanzi": "莲藕", "pinyin": "lián'ǒu", "english": "lotus root", "emoji": "🪷", "tip": "莲 lotus + 藕 = lotus root"}, {"hanzi": "芋头", "pinyin": "yùtou", "english": "taro", "emoji": "🥔", "tip": "艹 grass + 头 head = the root 'head' = taro"}, {"hanzi": "香菜", "pinyin": "xiāngcài", "english": "cilantro", "emoji": "🌿", "tip": "香 fragrant + 菜 herb = fragrant herb = cilantro"}, {"hanzi": "水果", "pinyin": "shuǐguǒ", "english": "fruit", "emoji": "🍎", "tip": "水 water + 果 fruit = juicy fruit"}, {"hanzi": "苹果", "pinyin": "píngguǒ", "english": "apple", "emoji": "🍎", "tip": "苹 (píng sound) + 果 fruit = apple"}, {"hanzi": "香蕉", "pinyin": "xiāngjiāo", "english": "banana", "emoji": "🍌", "tip": "香 fragrant + 蕉 (a plant) = banana"}, {"hanzi": "橙子", "pinyin": "chéngzi", "english": "orange", "emoji": "🍊", "tip": "木 tree radical; 橙 = orange-color = orange"}, {"hanzi": "橘子", "pinyin": "júzi", "english": "tangerine", "emoji": "🍊", "tip": "木 tree radical; the small citrus = tangerine"}, {"hanzi": "柚子", "pinyin": "yòuzi", "english": "pomelo", "emoji": "🍊", "tip": "木 tree + 由 (yòu sound) = pomelo"}, {"hanzi": "柠檬", "pinyin": "níngméng", "english": "lemon", "emoji": "🍋", "tip": "Both with 木 tree radical; 'níng-méng' = lemon"}, {"hanzi": "葡萄", "pinyin": "pútáo", "english": "grapes", "emoji": "🍇", "tip": "Both with 艹 grass; the vine fruit = grapes"}, {"hanzi": "西瓜", "pinyin": "xīguā", "english": "watermelon", "emoji": "🍉", "tip": "西 west + 瓜 melon = 'western melon' = watermelon"}, {"hanzi": "哈密瓜", "pinyin": "hāmìguā", "english": "cantaloupe / hami melon", "emoji": "🍈", "tip": "From Hami (哈密) + 瓜 melon = Hami melon / cantaloupe"}, {"hanzi": "草莓", "pinyin": "cǎoméi", "english": "strawberry", "emoji": "🍓", "tip": "草 grass + 莓 berry = the ground berry = strawberry"}, {"hanzi": "桃子", "pinyin": "táozi", "english": "peach", "emoji": "🍑", "tip": "木 tree + 兆 (táo sound) = peach"}, {"hanzi": "梨", "pinyin": "lí", "english": "pear", "emoji": "🍐", "tip": "利 (lì sound) over 木 tree = pear"}, {"hanzi": "李子", "pinyin": "lǐzi", "english": "plum", "emoji": "🍑", "tip": "木 tree + 子; also a common surname = plum"}, {"hanzi": "樱桃", "pinyin": "yīngtáo", "english": "cherry", "emoji": "🍒", "tip": "樱 cherry-tree + 桃 peach-like = cherry"}, {"hanzi": "菠萝", "pinyin": "bōluó", "english": "pineapple", "emoji": "🍍", "tip": "艹 grass; the spiky tropical fruit = pineapple"}, {"hanzi": "芒果", "pinyin": "mángguǒ", "english": "mango", "emoji": "🥭", "tip": "芒 (máng) + 果 fruit = mango"}, {"hanzi": "猕猴桃", "pinyin": "míhóutáo", "english": "kiwi", "emoji": "🥝", "tip": "猕猴 = macaque monkey + 桃 peach = 'monkey peach' = kiwi"}, {"hanzi": "火龙果", "pinyin": "huǒlóngguǒ", "english": "dragon fruit", "emoji": "🐉", "tip": "火龙 = fire dragon + 果 fruit = dragon fruit"}, {"hanzi": "荔枝", "pinyin": "lìzhī", "english": "lychee", "emoji": "🍒", "tip": "'lì-zhī', the bumpy red fruit = lychee"}, {"hanzi": "榴莲", "pinyin": "liúlián", "english": "durian", "emoji": "🍈", "tip": "木 tree; the spiky 'liú-lián' = durian"}, {"hanzi": "椰子", "pinyin": "yēzi", "english": "coconut", "emoji": "🥥", "tip": "木 tree + 耶 (yē sound) = coconut"}, {"hanzi": "枣", "pinyin": "zǎo", "english": "jujube / date", "emoji": "🌰", "tip": "Pictograph of a thorny jujube tree = date/jujube"}, {"hanzi": "柿子", "pinyin": "shìzi", "english": "persimmon", "emoji": "🍊", "tip": "木 tree + 市 (shì sound) = persimmon"}, {"hanzi": "木瓜", "pinyin": "mùguā", "english": "papaya", "emoji": "🥭", "tip": "木 tree + 瓜 melon = 'tree melon' = papaya"}, {"hanzi": "蓝莓", "pinyin": "lánméi", "english": "blueberry", "emoji": "🫐", "tip": "蓝 blue + 莓 berry = blueberry"}, {"hanzi": "盐", "pinyin": "yán", "english": "salt", "emoji": "🧂", "tip": "卤 (a salt field) over 皿 dish = salt in a dish"}, {"hanzi": "糖", "pinyin": "táng", "english": "sugar", "emoji": "🍬", "tip": "米 grain radical (sugar from grain) + 唐 (táng) = sugar"}, {"hanzi": "白糖", "pinyin": "báitáng", "english": "white sugar", "emoji": "🍬", "tip": "白 white + 糖 sugar = white sugar"}, {"hanzi": "冰糖", "pinyin": "bīngtáng", "english": "rock sugar", "emoji": "🍬", "tip": "冰 ice + 糖 sugar = ice-like rock sugar"}, {"hanzi": "醋", "pinyin": "cù", "english": "vinegar", "emoji": "🍶", "tip": "酉 (ferment jar) + 昔 (old) = soured wine = vinegar"}, {"hanzi": "酱油", "pinyin": "jiàngyóu", "english": "soy sauce", "emoji": "🍶", "tip": "酱 paste + 油 oil/liquid = soy sauce"}, {"hanzi": "生抽", "pinyin": "shēngchōu", "english": "light soy sauce", "emoji": "🍶", "tip": "生 light + 抽 = drawn-off = light soy sauce"}, {"hanzi": "老抽", "pinyin": "lǎochōu", "english": "dark soy sauce", "emoji": "🍶", "tip": "老 old/dark + 抽 = drawn-off = dark soy sauce"}, {"hanzi": "蚝油", "pinyin": "háoyóu", "english": "oyster sauce", "emoji": "🦪", "tip": "蚝 oyster (虫 critter) + 油 = oyster sauce"}, {"hanzi": "酱", "pinyin": "jiàng", "english": "sauce / paste", "emoji": "🥫", "tip": "酉 ferment jar at the base = a thick paste = sauce"}, {"hanzi": "豆瓣酱", "pinyin": "dòubànjiàng", "english": "spicy bean paste", "emoji": "🌶️", "tip": "豆瓣 = split beans + 酱 sauce = broad-bean chili paste"}, {"hanzi": "甜面酱", "pinyin": "tiánmiànjiàng", "english": "sweet bean sauce", "emoji": "🥫", "tip": "甜 sweet + 面 wheat + 酱 sauce = sweet wheat sauce"}, {"hanzi": "辣椒酱", "pinyin": "làjiāojiàng", "english": "chili sauce", "emoji": "🌶️", "tip": "辣椒 chili + 酱 sauce = chili sauce"}, {"hanzi": "番茄酱", "pinyin": "fānqiéjiàng", "english": "ketchup", "emoji": "🍅", "tip": "番茄 tomato + 酱 sauce = ketchup"}, {"hanzi": "芝麻酱", "pinyin": "zhīmajiàng", "english": "sesame paste", "emoji": "🥜", "tip": "芝麻 sesame + 酱 paste = sesame paste"}, {"hanzi": "油", "pinyin": "yóu", "english": "oil", "emoji": "🛢️", "tip": "氵 water radical + 由 = a liquid = oil"}, {"hanzi": "食用油", "pinyin": "shíyòngyóu", "english": "cooking oil", "emoji": "🛢️", "tip": "食用 = for eating + 油 oil = cooking oil"}, {"hanzi": "香油", "pinyin": "xiāngyóu", "english": "sesame oil", "emoji": "🛢️", "tip": "香 fragrant + 油 oil = fragrant (sesame) oil"}, {"hanzi": "花生油", "pinyin": "huāshēngyóu", "english": "peanut oil", "emoji": "🛢️", "tip": "花生 peanut + 油 oil = peanut oil"}, {"hanzi": "料酒", "pinyin": "liàojiǔ", "english": "cooking wine", "emoji": "🍶", "tip": "料 ingredient + 酒 alcohol (酉) = cooking wine"}, {"hanzi": "味精", "pinyin": "wèijīng", "english": "MSG", "emoji": "🧂", "tip": "味 flavor + 精 essence = flavor essence = MSG"}, {"hanzi": "胡椒", "pinyin": "hújiāo", "english": "pepper", "emoji": "🧂", "tip": "胡 foreign + 椒 pepper = (black) pepper"}, {"hanzi": "花椒", "pinyin": "huājiāo", "english": "Sichuan peppercorn", "emoji": "🌶️", "tip": "花 flower + 椒 pepper = 'flower pepper' = Sichuan peppercorn"}, {"hanzi": "八角", "pinyin": "bājiǎo", "english": "star anise", "emoji": "⭐", "tip": "八 eight + 角 points = an eight-pointed star = star anise"}, {"hanzi": "孜然", "pinyin": "zīrán", "english": "cumin", "emoji": "🌿", "tip": "'zī-rán' — say it aloud to recall cumin"}, {"hanzi": "五香粉", "pinyin": "wǔxiāngfěn", "english": "five-spice powder", "emoji": "🧂", "tip": "五香 = five spices + 粉 powder = five-spice powder"}, {"hanzi": "咖喱", "pinyin": "gālí", "english": "curry", "emoji": "🍛", "tip": "口 mouth radical; 'gā-lí' = curry"}, {"hanzi": "芥末", "pinyin": "jièmò", "english": "mustard / wasabi", "emoji": "🥫", "tip": "芥 mustard plant (艹) + 末 powder = mustard/wasabi"}, {"hanzi": "蜂蜜", "pinyin": "fēngmì", "english": "honey", "emoji": "🍯", "tip": "蜂 bee (虫) + 蜜 nectar = honey"}, {"hanzi": "芝麻", "pinyin": "zhīma", "english": "sesame", "emoji": "🥜", "tip": "艹 grass; the tiny 'zhī-má' seeds = sesame"}, {"hanzi": "花生", "pinyin": "huāshēng", "english": "peanut", "emoji": "🥜", "tip": "花 flower + 生 grow = the 'flower-born' nut = peanut"}, {"hanzi": "核桃", "pinyin": "hétáo", "english": "walnut", "emoji": "🌰", "tip": "核 pit/core + 桃 peach = the pit-like 'peach' = walnut"}, {"hanzi": "腰果", "pinyin": "yāoguǒ", "english": "cashew", "emoji": "🥜", "tip": "腰 waist + 果 nut = the waist-shaped nut = cashew"}, {"hanzi": "开心果", "pinyin": "kāixīnguǒ", "english": "pistachio", "emoji": "🥜", "tip": "开心 = happy (the split 'smiling' shell) + 果 = pistachio"}, {"hanzi": "瓜子", "pinyin": "guāzǐ", "english": "melon seeds", "emoji": "🌻", "tip": "瓜 melon + 子 seed = melon / sunflower seeds"}, {"hanzi": "淀粉", "pinyin": "diànfěn", "english": "starch", "emoji": "🌾", "tip": "淀 sediment + 粉 powder = settled powder = starch"}, {"hanzi": "红豆", "pinyin": "hóngdòu", "english": "red bean", "emoji": "🫘", "tip": "红 red + 豆 bean = red bean"}, {"hanzi": "绿豆", "pinyin": "lǜdòu", "english": "mung bean", "emoji": "🫘", "tip": "绿 green + 豆 bean = mung (green) bean"}, {"hanzi": "辣", "pinyin": "là", "english": "spicy", "emoji": "🌶️", "tip": "辛 (pungent) radical = burning hot = spicy"}, {"hanzi": "甜", "pinyin": "tián", "english": "sweet", "emoji": "🍬", "tip": "舌 tongue + 甘 sweet = the tongue tastes sweet"}, {"hanzi": "酸", "pinyin": "suān", "english": "sour", "emoji": "🍋", "tip": "酉 ferment jar = soured = sour"}, {"hanzi": "咸", "pinyin": "xián", "english": "salty", "emoji": "🧂", "tip": "The opposite of 甜 (sweet); the taste of salt = salty"}, {"hanzi": "苦", "pinyin": "kǔ", "english": "bitter", "emoji": "☕", "tip": "艹 grass + 古 (kǔ sound) = bitter herbs = bitter"}, {"hanzi": "香", "pinyin": "xiāng", "english": "fragrant / tasty", "emoji": "🌸", "tip": "禾 grain + 日 sun = sun-warmed grain = fragrant"}, {"hanzi": "鲜", "pinyin": "xiān", "english": "fresh / savory (umami)", "emoji": "🦐", "tip": "鱼 fish + 羊 lamb = the taste of freshness = umami"}, {"hanzi": "麻", "pinyin": "má", "english": "numbing (Sichuan)", "emoji": "⚡", "tip": "广 shed over 林 hemp plants; tingly numbing = má"}, {"hanzi": "清淡", "pinyin": "qīngdàn", "english": "light / mild", "emoji": "🥗", "tip": "清 clear + 淡 bland (氵 water) = light / mild"}, {"hanzi": "油腻", "pinyin": "yóunì", "english": "greasy", "emoji": "🍟", "tip": "油 oil + 腻 = oily and thick = greasy"}, {"hanzi": "新鲜", "pinyin": "xīnxiān", "english": "fresh", "emoji": "🥬", "tip": "新 new + 鲜 fresh = fresh"}, {"hanzi": "熟", "pinyin": "shú", "english": "cooked / ripe", "emoji": "🍲", "tip": "灬 fire dots at the base = cooked through / ripe"}, {"hanzi": "生", "pinyin": "shēng", "english": "raw", "emoji": "🥩", "tip": "A sprout pushing up = unprocessed = raw"}, {"hanzi": "热", "pinyin": "rè", "english": "hot (temperature)", "emoji": "🔥", "tip": "灬 fire dots at the base = heat = hot"}, {"hanzi": "冷", "pinyin": "lěng", "english": "cold", "emoji": "❄️", "tip": "冫 ice radical (two strokes) = cold"}, {"hanzi": "冰", "pinyin": "bīng", "english": "ice / iced", "emoji": "🧊", "tip": "冫 ice radical + 水 water = frozen water = ice"}, {"hanzi": "脆", "pinyin": "cuì", "english": "crispy", "emoji": "🍘", "tip": "Snaps easily under the tooth = crispy"}, {"hanzi": "嫩", "pinyin": "nèn", "english": "tender", "emoji": "☁️", "tip": "Young and soft = tender"}, {"hanzi": "硬", "pinyin": "yìng", "english": "hard / firm", "emoji": "🪨", "tip": "石 stone radical = stone-like = hard"}, {"hanzi": "软", "pinyin": "ruǎn", "english": "soft", "emoji": "☁️", "tip": "车 a cart that gives way = soft"}, {"hanzi": "炒", "pinyin": "chǎo", "english": "stir-fry", "emoji": "🥘", "tip": "火 fire + 少 little = quick high heat = stir-fry"}, {"hanzi": "煮", "pinyin": "zhǔ", "english": "boil", "emoji": "🍲", "tip": "灬 fire dots at the base = cook in water = boil"}, {"hanzi": "蒸", "pinyin": "zhēng", "english": "steam", "emoji": "♨️", "tip": "灬 fire dots + rising steam = steam"}, {"hanzi": "炸", "pinyin": "zhá", "english": "deep-fry", "emoji": "🍤", "tip": "火 fire + 乍 = sudden hot oil = deep-fry"}, {"hanzi": "煎", "pinyin": "jiān", "english": "pan-fry", "emoji": "🍳", "tip": "灬 fire dots = a little oil = pan-fry"}, {"hanzi": "烤", "pinyin": "kǎo", "english": "roast / grill", "emoji": "🔥", "tip": "火 fire + 考 (kǎo sound) = roast / grill"}, {"hanzi": "烧", "pinyin": "shāo", "english": "braise / cook", "emoji": "🔥", "tip": "火 fire = to burn / cook = braise"}, {"hanzi": "红烧", "pinyin": "hóngshāo", "english": "soy-braised (red-cooked)", "emoji": "🥘", "tip": "红 red + 烧 cook = 'red-cooked' in soy sauce"}, {"hanzi": "炖", "pinyin": "dùn", "english": "stew", "emoji": "🍲", "tip": "火 fire + 屯 = slow simmer = stew"}, {"hanzi": "焖", "pinyin": "mèn", "english": "covered braise", "emoji": "🍲", "tip": "火 fire + 门 door = cook behind a closed lid = covered braise"}, {"hanzi": "卤", "pinyin": "lǔ", "english": "stew in soy & spices", "emoji": "🍲", "tip": "A pictograph of a salt vessel = stew in soy & spices"}, {"hanzi": "凉拌", "pinyin": "liángbàn", "english": "cold-mixed / dressed", "emoji": "🥗", "tip": "凉 cool + 拌 to mix = a cold-mixed dish"}, {"hanzi": "爆", "pinyin": "bào", "english": "quick-fry", "emoji": "💥", "tip": "火 fire + 暴 burst = explosive quick-fry"}, {"hanzi": "熏", "pinyin": "xūn", "english": "smoked", "emoji": "💨", "tip": "Smoke rising (灬 at the base) = smoked"}, {"hanzi": "腌", "pinyin": "yān", "english": "pickle / cure", "emoji": "🫙", "tip": "月 flesh radical = to preserve flesh = pickle / cure"}, {"hanzi": "拌", "pinyin": "bàn", "english": "mix / toss", "emoji": "🥗", "tip": "扌 hand radical + 半 = mix by hand = toss"}, {"hanzi": "宫保鸡丁", "pinyin": "gōngbǎo jīdīng", "english": "kung pao chicken", "emoji": "🌶️", "tip": "宫保 = a Qing official's title + 鸡 chicken + 丁 cubes"}, {"hanzi": "麻婆豆腐", "pinyin": "mápó dòufu", "english": "mapo tofu", "emoji": "🌶️", "tip": "麻婆 = 'pockmarked granny' + 豆腐 tofu = Granny Ma's tofu"}, {"hanzi": "鱼香肉丝", "pinyin": "yúxiāng ròusī", "english": "fish-fragrant pork", "emoji": "🌶️", "tip": "鱼香 = 'fish-fragrant' sauce + 肉丝 pork shreds (no real fish)"}, {"hanzi": "回锅肉", "pinyin": "huíguōròu", "english": "twice-cooked pork", "emoji": "🐷", "tip": "回锅 = back-to-the-wok + 肉 meat = twice-cooked pork"}, {"hanzi": "糖醋里脊", "pinyin": "tángcù lǐjǐ", "english": "sweet & sour pork", "emoji": "🍖", "tip": "糖 sugar + 醋 vinegar + 里脊 tenderloin = sweet & sour pork"}, {"hanzi": "红烧肉", "pinyin": "hóngshāoròu", "english": "red-braised pork", "emoji": "🥘", "tip": "红烧 soy-braised + 肉 meat = red-braised pork"}, {"hanzi": "京酱肉丝", "pinyin": "jīngjiàng ròusī", "english": "pork in bean sauce", "emoji": "🍖", "tip": "京 Beijing + 酱 sauce + 肉丝 pork shreds"}, {"hanzi": "青椒肉丝", "pinyin": "qīngjiāo ròusī", "english": "pork with green peppers", "emoji": "🫑", "tip": "青椒 green pepper + 肉丝 pork shreds"}, {"hanzi": "西红柿炒鸡蛋", "pinyin": "xīhóngshì chǎo jīdàn", "english": "tomato & egg stir-fry", "emoji": "🍅", "tip": "西红柿 tomato + 炒 stir-fry + 鸡蛋 egg"}, {"hanzi": "酸辣汤", "pinyin": "suānlàtāng", "english": "hot & sour soup", "emoji": "🍲", "tip": "酸 sour + 辣 spicy + 汤 soup = hot & sour soup"}, {"hanzi": "蛋花汤", "pinyin": "dànhuātāng", "english": "egg drop soup", "emoji": "🥚", "tip": "蛋 egg + 花 flower (swirls) + 汤 soup = egg-drop soup"}, {"hanzi": "紫菜蛋汤", "pinyin": "zǐcài dàntāng", "english": "seaweed egg soup", "emoji": "🍲", "tip": "紫菜 seaweed + 蛋 egg + 汤 soup"}, {"hanzi": "火锅", "pinyin": "huǒguō", "english": "hot pot", "emoji": "🍲", "tip": "火 fire + 锅 pot = a pot over fire = hot pot"}, {"hanzi": "麻辣烫", "pinyin": "málàtàng", "english": "spicy skewer soup", "emoji": "🍢", "tip": "麻 numbing + 辣 spicy + 烫 scalding = mala skewer soup"}, {"hanzi": "水煮鱼", "pinyin": "shuǐzhǔyú", "english": "boiled fish in chili oil", "emoji": "🌶️", "tip": "水煮 = water-boiled + 鱼 fish (in chili oil)"}, {"hanzi": "烤鸭", "pinyin": "kǎoyā", "english": "roast duck", "emoji": "🦆", "tip": "烤 roast + 鸭 duck = roast duck"}, {"hanzi": "北京烤鸭", "pinyin": "běijīng kǎoyā", "english": "Peking duck", "emoji": "🦆", "tip": "北京 Beijing + 烤鸭 roast duck = Peking duck"}, {"hanzi": "干煸豆角", "pinyin": "gānbiān dòujiǎo", "english": "dry-fried green beans", "emoji": "🫛", "tip": "干 dry + 煸 sautéed + 豆角 green beans"}, {"hanzi": "地三鲜", "pinyin": "dìsānxiān", "english": "potato, eggplant & pepper", "emoji": "🍆", "tip": "地 earth + 三 three + 鲜 delicacies = potato, eggplant, pepper"}, {"hanzi": "砂锅", "pinyin": "shāguō", "english": "clay pot dish", "emoji": "🍲", "tip": "砂 clay + 锅 pot = a clay-pot dish"}, {"hanzi": "煲仔饭", "pinyin": "bāozǎifàn", "english": "clay pot rice", "emoji": "🍚", "tip": "煲仔 = small clay pot + 饭 rice = clay-pot rice"}, {"hanzi": "盖浇饭", "pinyin": "gàijiāofàn", "english": "rice with topping", "emoji": "🍛", "tip": "盖浇 = topping poured over + 饭 rice = rice with topping"}, {"hanzi": "担担面", "pinyin": "dàndànmiàn", "english": "dan dan noodles", "emoji": "🍜", "tip": "担担 = a peddler's carrying-pole + 面 noodles = dan dan noodles"}, {"hanzi": "牛肉面", "pinyin": "niúròumiàn", "english": "beef noodle soup", "emoji": "🍜", "tip": "牛肉 beef + 面 noodles = beef noodle soup"}, {"hanzi": "炸酱面", "pinyin": "zhájiàngmiàn", "english": "noodles with bean sauce", "emoji": "🍜", "tip": "炸酱 = fried bean paste + 面 noodles"}, {"hanzi": "凉皮", "pinyin": "liángpí", "english": "cold skin noodles", "emoji": "🍜", "tip": "凉 cold + 皮 sheet/skin = cold noodle 'skins'"}, {"hanzi": "肉夹馍", "pinyin": "ròujiāmó", "english": "Chinese pork burger", "emoji": "🥪", "tip": "肉 meat + 夹 clamped + 馍 flatbread = pork in a bun"}, {"hanzi": "麻辣香锅", "pinyin": "málà xiāngguō", "english": "spicy dry pot", "emoji": "🥘", "tip": "麻辣 mala + 香 fragrant + 锅 pot = dry spicy pot"}, {"hanzi": "烤串", "pinyin": "kǎochuàn", "english": "grilled skewers", "emoji": "🍢", "tip": "烤 roast + 串 (looks like skewered pieces!) = grilled skewers"}, {"hanzi": "羊肉串", "pinyin": "yángròuchuàn", "english": "lamb skewers", "emoji": "🍢", "tip": "羊肉 lamb + 串 skewer = lamb skewers"}, {"hanzi": "点心", "pinyin": "diǎnxin", "english": "dim sum / snacks", "emoji": "🥟", "tip": "点 a little + 心 heart = 'touches the heart' = dim sum / snacks"}, {"hanzi": "烧麦", "pinyin": "shāomài", "english": "shumai", "emoji": "🥟", "tip": "烧 cook + 麦 wheat = open-topped wheat dumpling = shumai"}, {"hanzi": "叉烧包", "pinyin": "chāshāobāo", "english": "BBQ pork bun", "emoji": "🥟", "tip": "叉烧 = fork-roasted BBQ pork + 包 bun"}, {"hanzi": "蛋挞", "pinyin": "dàntà", "english": "egg tart", "emoji": "🥧", "tip": "蛋 egg + 挞 ('tà' ~ tart) = egg tart"}, {"hanzi": "肠粉", "pinyin": "chángfěn", "english": "rice noodle rolls", "emoji": "🌯", "tip": "肠 intestine-shaped roll + 粉 rice sheet = rice rolls"}, {"hanzi": "凤爪", "pinyin": "fèngzhuǎ", "english": "chicken feet", "emoji": "🐔", "tip": "凤 phoenix + 爪 claw = 'phoenix claws' = chicken feet"}, {"hanzi": "萝卜糕", "pinyin": "luóbogāo", "english": "turnip cake", "emoji": "🍘", "tip": "萝卜 radish + 糕 cake = radish / turnip cake"}, {"hanzi": "豆沙包", "pinyin": "dòushābāo", "english": "red bean bun", "emoji": "🥟", "tip": "豆沙 = bean paste + 包 bun = red-bean bun"}, {"hanzi": "月饼", "pinyin": "yuèbǐng", "english": "mooncake", "emoji": "🥮", "tip": "月 moon + 饼 cake = moon cake"}, {"hanzi": "冰淇淋", "pinyin": "bīngqílín", "english": "ice cream", "emoji": "🍦", "tip": "冰 ice; 'qí-lín' sounds like 'cream' = ice cream"}, {"hanzi": "蛋糕", "pinyin": "dàngāo", "english": "cake", "emoji": "🍰", "tip": "蛋 egg + 糕 cake = (egg) cake"}, {"hanzi": "饼干", "pinyin": "bǐnggān", "english": "biscuit / cookie", "emoji": "🍪", "tip": "饼 cake + 干 dry = a dry cake = biscuit / cookie"}, {"hanzi": "薯条", "pinyin": "shǔtiáo", "english": "fries", "emoji": "🍟", "tip": "薯 potato + 条 strips = fries"}, {"hanzi": "水", "pinyin": "shuǐ", "english": "water", "emoji": "💧", "tip": "Pictograph of a flowing stream = water"}, {"hanzi": "茶", "pinyin": "chá", "english": "tea", "emoji": "🍵", "tip": "艹 grass over 木 tree = the leaf you steep = tea"}, {"hanzi": "绿茶", "pinyin": "lǜchá", "english": "green tea", "emoji": "🍵", "tip": "绿 green + 茶 tea = green tea"}, {"hanzi": "红茶", "pinyin": "hóngchá", "english": "black tea", "emoji": "🍵", "tip": "红 red + 茶 tea = 'red' tea = black tea"}, {"hanzi": "奶茶", "pinyin": "nǎichá", "english": "milk tea", "emoji": "🧋", "tip": "奶 milk + 茶 tea = milk tea"}, {"hanzi": "咖啡", "pinyin": "kāfēi", "english": "coffee", "emoji": "☕", "tip": "Both with 口 mouth radical; 'kā-fēi' = coffee"}, {"hanzi": "牛奶", "pinyin": "niúnǎi", "english": "milk", "emoji": "🥛", "tip": "牛 cow + 奶 milk = cow's milk"}, {"hanzi": "果汁", "pinyin": "guǒzhī", "english": "juice", "emoji": "🧃", "tip": "果 fruit + 汁 juice (氵 water) = fruit juice"}, {"hanzi": "啤酒", "pinyin": "píjiǔ", "english": "beer", "emoji": "🍺", "tip": "啤 (pí, beer) + 酒 alcohol = beer"}, {"hanzi": "白酒", "pinyin": "báijiǔ", "english": "Chinese liquor", "emoji": "🍶", "tip": "白 clear + 酒 alcohol = clear grain liquor"}, {"hanzi": "红酒", "pinyin": "hóngjiǔ", "english": "red wine", "emoji": "🍷", "tip": "红 red + 酒 alcohol = red wine"}, {"hanzi": "可乐", "pinyin": "kělè", "english": "cola", "emoji": "🥤", "tip": "可乐 = 'can be happy', and it sounds like 'cola'"}, {"hanzi": "汽水", "pinyin": "qìshuǐ", "english": "soda", "emoji": "🥤", "tip": "汽 gas/steam + 水 water = fizzy water = soda"}, {"hanzi": "酸奶", "pinyin": "suānnǎi", "english": "yogurt", "emoji": "🥛", "tip": "酸 sour + 奶 milk = soured milk = yogurt"}, {"hanzi": "矿泉水", "pinyin": "kuàngquánshuǐ", "english": "mineral water", "emoji": "💧", "tip": "矿 mineral + 泉 spring + 水 water = mineral water"}, {"hanzi": "菜单", "pinyin": "càidān", "english": "menu", "emoji": "📋", "tip": "菜 dish + 单 list = a list of dishes = menu"}, {"hanzi": "服务员", "pinyin": "fúwùyuán", "english": "waiter / server", "emoji": "🙋", "tip": "服务 = service + 员 person = a service person = waiter"}, {"hanzi": "买单", "pinyin": "mǎidān", "english": "get the bill", "emoji": "💵", "tip": "买 to buy + 单 the bill = pay the bill"}, {"hanzi": "打包", "pinyin": "dǎbāo", "english": "take away / pack up", "emoji": "🥡", "tip": "打 to do + 包 wrap = wrap it up = take away"}, {"hanzi": "筷子", "pinyin": "kuàizi", "english": "chopsticks", "emoji": "🥢", "tip": "竹 bamboo on top; the eating sticks = chopsticks"}, {"hanzi": "勺子", "pinyin": "sháozi", "english": "spoon", "emoji": "🥄", "tip": "勺 is a pictograph of a ladle + 子 = spoon"}, {"hanzi": "碗", "pinyin": "wǎn", "english": "bowl", "emoji": "🥣", "tip": "石 stone/earthenware radical = the eating vessel = bowl"}, {"hanzi": "盘", "pinyin": "pán", "english": "plate", "emoji": "🍽️", "tip": "皿 dish radical at the base = plate"}, {"hanzi": "杯", "pinyin": "bēi", "english": "cup / glass", "emoji": "🥛", "tip": "木 wood (cups were once wooden) + 不 (bēi sound) = cup"}, {"hanzi": "份", "pinyin": "fèn", "english": "portion / serving", "emoji": "🍽️", "tip": "亻 person + 分 portion = a person's share = serving"}, {"hanzi": "麻辣火锅", "pinyin": "málà huǒguō", "english": "Sichuan spicy hot pot", "emoji": "🌶️", "tip": "麻辣 mala + 火锅 hot pot = Sichuan spicy hot pot"}, {"hanzi": "水煮肉片", "pinyin": "shuǐzhǔ ròupiàn", "english": "boiled pork in chili oil", "emoji": "🌶️", "tip": "水煮 = water-boiled + 肉片 pork slices (in chili oil)"}, {"hanzi": "辣子鸡", "pinyin": "làzǐjī", "english": "Chongqing chili chicken", "emoji": "🌶️", "tip": "辣子 = chilies + 鸡 chicken = chili chicken"}, {"hanzi": "口水鸡", "pinyin": "kǒushuǐjī", "english": "mouthwatering chicken", "emoji": "🌶️", "tip": "口水 = 'mouth-watering (saliva)' + 鸡 chicken"}, {"hanzi": "夫妻肺片", "pinyin": "fūqī fèipiàn", "english": "beef & tripe in chili", "emoji": "🌶️", "tip": "夫妻 = husband-and-wife (the founders) + 片 slices"}, {"hanzi": "鱼香茄子", "pinyin": "yúxiāng qiézi", "english": "fish-fragrant eggplant", "emoji": "🍆", "tip": "鱼香 fish-fragrant sauce + 茄子 eggplant"}, {"hanzi": "蒜泥白肉", "pinyin": "suànní báiròu", "english": "pork in garlic chili sauce", "emoji": "🧄", "tip": "蒜泥 = garlic paste + 白肉 plain pork"}, {"hanzi": "酸辣粉", "pinyin": "suānlàfěn", "english": "hot & sour glass noodles", "emoji": "🌶️", "tip": "酸辣 hot & sour + 粉 glass/rice noodles"}, {"hanzi": "串串香", "pinyin": "chuànchuànxiāng", "english": "skewers in spicy broth", "emoji": "🍢", "tip": "串串 = lots of skewers + 香 fragrant = skewers in broth"}, {"hanzi": "毛血旺", "pinyin": "máoxuèwàng", "english": "spicy mao xue wang stew", "emoji": "🌶️", "tip": "毛 + 血 blood + 旺 = a fiery offal-and-blood stew"}, {"hanzi": "红油", "pinyin": "hóngyóu", "english": "chili oil", "emoji": "🌶️", "tip": "红 red + 油 oil = red chili oil"}, {"hanzi": "郫县豆瓣", "pinyin": "píxiàn dòubàn", "english": "Pixian chili bean paste", "emoji": "🌶️", "tip": "郫县 = Pixian town + 豆瓣 broad-bean paste"}, {"hanzi": "泡椒", "pinyin": "pàojiāo", "english": "pickled chili", "emoji": "🌶️", "tip": "泡 to soak/pickle + 椒 chili = pickled chili"}, {"hanzi": "麻辣", "pinyin": "málà", "english": "numbing-spicy (mala)", "emoji": "⚡", "tip": "麻 numbing + 辣 spicy = the 'mala' flavor"}, {"hanzi": "大米", "pinyin": "dàmǐ", "english": "white rice (bag)", "emoji": "🌾", "tip": "大 big + 米 grains = a bag of white rice"}, {"hanzi": "小米", "pinyin": "xiǎomǐ", "english": "millet", "emoji": "🌾", "tip": "小 small + 米 grain = the tiny grain = millet"}, {"hanzi": "燕麦", "pinyin": "yànmài", "english": "oats", "emoji": "🥣", "tip": "燕 swallow (bird) + 麦 wheat = oats"}, {"hanzi": "麦片", "pinyin": "màipiàn", "english": "cereal / oat flakes", "emoji": "🥣", "tip": "麦 wheat + 片 flakes = wheat flakes = cereal"}, {"hanzi": "黄豆", "pinyin": "huángdòu", "english": "soybeans", "emoji": "🫘", "tip": "黄 yellow + 豆 bean = soybean"}, {"hanzi": "黑豆", "pinyin": "hēidòu", "english": "black beans", "emoji": "🫘", "tip": "黑 black + 豆 bean = black bean"}, {"hanzi": "红糖", "pinyin": "hóngtáng", "english": "brown sugar", "emoji": "🍬", "tip": "红 red/brown + 糖 sugar = brown sugar"}, {"hanzi": "橄榄油", "pinyin": "gǎnlǎnyóu", "english": "olive oil", "emoji": "🫒", "tip": "橄榄 olive + 油 oil = olive oil"}, {"hanzi": "黄油", "pinyin": "huángyóu", "english": "butter", "emoji": "🧈", "tip": "黄 yellow + 油 fat = yellow fat = butter"}, {"hanzi": "奶酪", "pinyin": "nǎilào", "english": "cheese", "emoji": "🧀", "tip": "奶 milk + 酪 = curdled milk = cheese"}, {"hanzi": "果酱", "pinyin": "guǒjiàng", "english": "jam", "emoji": "🍓", "tip": "果 fruit + 酱 paste = fruit paste = jam"}, {"hanzi": "巧克力", "pinyin": "qiǎokèlì", "english": "chocolate", "emoji": "🍫", "tip": "'qiǎo-kè-lì' simply sounds like 'chocolate'"}, {"hanzi": "薯片", "pinyin": "shǔpiàn", "english": "potato chips", "emoji": "🍘", "tip": "薯 potato + 片 slices = potato chips"}, {"hanzi": "糖果", "pinyin": "tángguǒ", "english": "candy", "emoji": "🍬", "tip": "糖 sugar + 果 = a sweet = candy"}, {"hanzi": "口香糖", "pinyin": "kǒuxiāngtáng", "english": "chewing gum", "emoji": "🍬", "tip": "口 mouth + 香 fragrant + 糖 sweet = chewing gum"}, {"hanzi": "葡萄干", "pinyin": "pútáogān", "english": "raisins", "emoji": "🍇", "tip": "葡萄 grape + 干 dried = dried grapes = raisins"}, {"hanzi": "罐头", "pinyin": "guàntou", "english": "canned food", "emoji": "🥫", "tip": "罐 can/jar + 头 = canned food"}, {"hanzi": "榨菜", "pinyin": "zhàcài", "english": "pickled mustard stem", "emoji": "🫙", "tip": "榨 to press + 菜 veg = pressed pickled stem"}, {"hanzi": "豆腐乳", "pinyin": "dòufurǔ", "english": "fermented tofu", "emoji": "🫙", "tip": "豆腐 tofu + 乳 curd = fermented tofu"}, {"hanzi": "泡菜", "pinyin": "pàocài", "english": "pickled vegetables", "emoji": "🫙", "tip": "泡 to soak + 菜 veg = pickled vegetables"}, {"hanzi": "鸡精", "pinyin": "jījīng", "english": "chicken bouillon", "emoji": "🧂", "tip": "鸡 chicken + 精 essence = chicken bouillon"}, {"hanzi": "海苔", "pinyin": "hǎitái", "english": "seaweed snack", "emoji": "🍙", "tip": "海 sea + 苔 moss = sheets of 'sea-moss' = seaweed snack"}, {"hanzi": "莴笋", "pinyin": "wōsǔn", "english": "celtuce", "emoji": "🥬", "tip": "莴 (wō) + 笋 stem = the stem lettuce = celtuce"}, {"hanzi": "蒜薹", "pinyin": "suàntái", "english": "garlic scapes", "emoji": "🧄", "tip": "蒜 garlic + 薹 stalk = garlic scapes"}, {"hanzi": "茼蒿", "pinyin": "tónghāo", "english": "crown daisy greens", "emoji": "🥬", "tip": "Both with 艹 grass; the leafy 'tóng-hāo' = crown daisy"}, {"hanzi": "坚果", "pinyin": "jiānguǒ", "english": "mixed nuts", "emoji": "🥜", "tip": "坚 hard + 果 fruit = hard-shelled fruit = nuts"}, {"hanzi": "乌龙茶", "pinyin": "wūlóngchá", "english": "oolong tea", "emoji": "🍵", "tip": "乌龙 = 'black dragon' + 茶 tea = oolong tea"}, {"hanzi": "普洱茶", "pinyin": "pǔ'ěrchá", "english": "pu'er tea", "emoji": "🍵", "tip": "普洱 = the Pu'er region + 茶 tea = pu'er tea"}, {"hanzi": "花茶", "pinyin": "huāchá", "english": "jasmine / flower tea", "emoji": "🌸", "tip": "花 flower + 茶 tea = jasmine / flower tea"}, {"hanzi": "珍珠奶茶", "pinyin": "zhēnzhū nǎichá", "english": "bubble tea", "emoji": "🧋", "tip": "珍珠 = pearls (tapioca) + 奶茶 milk tea = bubble tea"}, {"hanzi": "椰汁", "pinyin": "yēzhī", "english": "coconut water", "emoji": "🥥", "tip": "椰 coconut + 汁 juice = coconut water"}, {"hanzi": "橙汁", "pinyin": "chéngzhī", "english": "orange juice", "emoji": "🧃", "tip": "橙 orange + 汁 juice = orange juice"}, {"hanzi": "柠檬水", "pinyin": "níngméngshuǐ", "english": "lemonade", "emoji": "🍋", "tip": "柠檬 lemon + 水 water = lemonade"}, {"hanzi": "酸梅汤", "pinyin": "suānméitāng", "english": "sour plum drink", "emoji": "🥤", "tip": "酸 sour + 梅 plum + 汤 broth = sour plum drink"}, {"hanzi": "热水", "pinyin": "rèshuǐ", "english": "hot water", "emoji": "♨️", "tip": "热 hot + 水 water = hot water"}, {"hanzi": "冰水", "pinyin": "bīngshuǐ", "english": "ice water", "emoji": "🧊", "tip": "冰 ice + 水 water = ice water"}, {"hanzi": "米酒", "pinyin": "mǐjiǔ", "english": "rice wine", "emoji": "🍶", "tip": "米 rice + 酒 alcohol = rice wine"}, {"hanzi": "黄酒", "pinyin": "huángjiǔ", "english": "yellow rice wine", "emoji": "🍶", "tip": "黄 yellow + 酒 alcohol = yellow (Shaoxing) wine"}, {"hanzi": "苏打水", "pinyin": "sūdǎshuǐ", "english": "soda water", "emoji": "🥤", "tip": "苏打 = 'soda' + 水 water = soda water"}];
+const TOTAL = CARDS.length;
+
+/* ===== Resilient storage: localStorage when available (standalone file),
+   in-memory fallback otherwise (e.g. sandboxed preview) ===== */
+const KEY="table_mandarin_srs_v1";
+const Store=(()=>{
+  let mem=null, ok=false;
+  try{ localStorage.setItem("__t","1"); localStorage.removeItem("__t"); ok=true; }catch(e){ ok=false; }
+  return {
+    persistent:ok,
+    load(){ if(ok){ try{return localStorage.getItem(KEY);}catch(e){return mem;} } return mem; },
+    save(v){ if(ok){ try{localStorage.setItem(KEY,v);return;}catch(e){} } mem=v; }
+  };
+})();
+
+const DAY=86400000, MIN=60000, STEPS=[1,10], MASTER_IVL=21;
+const now=()=>Date.now();
+const todayStr=(t=new Date())=>{const d=new Date(t);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();};
+const yesterdayStr=()=>todayStr(new Date(Date.now()-DAY));
+
+let state, session=null;
+
+function freshState(){
+  const cards={};
+  CARDS.forEach(c=>{cards[c.hanzi]={s:"new",step:0,ease:2.5,ivl:0,due:0,reps:0,lapses:0};});
+  return {v:1, settings:{newPerDay:15}, daily:{date:todayStr(),newDone:0,reviewedToday:0},
+          streak:0, lastStudyDate:null, cards};
+}
+function loadState(){
+  let raw=Store.load();
+  if(!raw){ state=freshState(); saveState(); return; }
+  try{ state=JSON.parse(raw); }catch(e){ state=freshState(); }
+  if(!state.cards) state=freshState();
+  // ensure all cards exist (in case word list changes)
+  CARDS.forEach(c=>{ if(!state.cards[c.hanzi]) state.cards[c.hanzi]={s:"new",step:0,ease:2.5,ivl:0,due:0,reps:0,lapses:0}; });
+  if(!state.settings) state.settings={newPerDay:15};
+  if(!state.daily) state.daily={date:todayStr(),newDone:0,reviewedToday:0};
+  rollDaily();
+}
+function saveState(){ try{ Store.save(JSON.stringify(state)); }catch(e){} }
+function rollDaily(){
+  if(state.daily.date!==todayStr()){
+    state.daily={date:todayStr(),newDone:0,reviewedToday:0};
+    saveState();
+  }
+}
+
+/* ===== card classification ===== */
+function isDue(cd){ return (cd.s==="review"||cd.s==="learning") && cd.due<=now(); }
+function classify(cd){
+  if(cd.s==="new") return "new";
+  if(cd.s==="review" && cd.ivl>=MASTER_IVL) return "mastered";
+  return "learning";
+}
+function counts(){
+  let due=0,mastered=0,learning=0,newc=0,availNew=0;
+  CARDS.forEach(c=>{const cd=state.cards[c.hanzi];
+    if(isDue(cd))due++;
+    const k=classify(cd);
+    if(k==="mastered")mastered++; else if(k==="learning")learning++; else {newc++; availNew++;}
+  });
+  const remaining=Math.max(0, state.settings.newPerDay - state.daily.newDone);
+  const newToStudy=Math.min(remaining, availNew);
+  return {due,mastered,learning,newc,availNew,remaining,newToStudy,session:due+newToStudy};
+}
+
+/* ===== queue building ===== */
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function interleave(rev,fresh){
+  const out=[]; let ri=0,fi=0;
+  const ratio = fresh.length? Math.max(2, Math.round(rev.length/fresh.length)||3) : 1;
+  while(ri<rev.length||fi<fresh.length){
+    for(let k=0;k<ratio&&ri<rev.length;k++) out.push(rev[ri++]);
+    if(fi<fresh.length) out.push(fresh[fi++]);
+  }
+  return out;
+}
+function buildDueQueue(){
+  const learningDue=[],reviewDue=[],newList=[];
+  CARDS.forEach(c=>{const cd=state.cards[c.hanzi];
+    if(cd.s==="learning"&&cd.due<=now())learningDue.push(c.hanzi);
+    else if(cd.s==="review"&&cd.due<=now())reviewDue.push(c.hanzi);
+    else if(cd.s==="new")newList.push(c.hanzi);
+  });
+  shuffle(reviewDue); shuffle(learningDue);
+  const remaining=Math.max(0, state.settings.newPerDay - state.daily.newDone);
+  const newSlice=newList.slice(0, remaining);            // new kept in category order
+  return [...learningDue, ...interleave(reviewDue,newSlice)];
+}
+function cramNew(n){
+  const newList=CARDS.filter(c=>state.cards[c.hanzi].s==="new").map(c=>c.hanzi).slice(0,n);
+  return newList;
+}
+function cramReview(n){
+  const rev=CARDS.filter(c=>state.cards[c.hanzi].s!=="new")
+    .map(c=>c.hanzi).sort((a,b)=>state.cards[a].due-state.cards[b].due).slice(0,n);
+  return shuffle(rev);
+}
+
+/* ===== screens ===== */
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));document.getElementById(id).classList.add("active");}
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),2200);}
+
+function renderHome(){
+  rollDaily();
+  const c=counts();
+  document.getElementById("stDue").textContent=c.due;
+  document.getElementById("stNew").textContent=c.newToStudy;
+  document.getElementById("stMast").textContent=c.mastered;
+  const learned=TOTAL-c.newc;
+  document.getElementById("prLearned").textContent=learned+" / "+TOTAL;
+  document.getElementById("barMast").style.width=(c.mastered/TOTAL*100)+"%";
+  document.getElementById("barLearn").style.width=(c.learning/TOTAL*100)+"%";
+
+  if(state.streak>0){document.getElementById("streakBox").style.display="block";document.getElementById("streakNum").textContent=state.streak;}
+  else document.getElementById("streakBox").style.display="none";
+
+  const startBtn=document.getElementById("startBtn");
+  const caught=document.getElementById("caughtMsg");
+  if(c.session>0){
+    startBtn.disabled=false;
+    startBtn.querySelector("span").textContent="Start studying";
+    document.getElementById("startCount").style.display="";
+    document.getElementById("startCount").textContent=c.session;
+    caught.style.display="none";
+  }else{
+    startBtn.disabled=true;
+    startBtn.querySelector("span").textContent="Nothing due right now";
+    document.getElementById("startCount").style.display="none";
+    caught.style.display="block";
+    caught.textContent = c.availNew>0 ? "✓ Daily new words done — try learning ahead below" : "✓ All "+TOTAL+" words seen — keep reviewing!";
+  }
+  document.getElementById("learnNewChip").disabled = c.availNew<=0;
+  document.getElementById("reviewEarlyChip").disabled = (c.newc>=TOTAL);
+  document.getElementById("npdVal").textContent=state.settings.newPerDay;
+}
+
+/* ===== session flow ===== */
+function startSession(queue){
+  if(!queue||queue.length===0){toast("Nothing to study here");return;}
+  session={queue:queue.slice(),reviewed:0,correct:0,newLearned:0,flipped:false,total:queue.length};
+  show("review");
+  nextCard();
+}
+function nextCard(){
+  if(!session||session.queue.length===0){finishSession();return;}
+  const hanzi=session.queue[0];
+  const card=CARDS.find(c=>c.hanzi===hanzi);
+  const el=document.getElementById("card");
+  el.classList.remove("flipped");
+  session.flipped=false;
+  // reset face content
+  document.getElementById("frontHanzi").textContent=card.hanzi;
+  document.getElementById("backHanzi").textContent=card.hanzi;
+  document.getElementById("backPinyin").textContent=card.pinyin;
+  document.getElementById("backEnglish").textContent=card.english;
+  document.getElementById("backTipText").textContent=card.tip||"";
+  document.querySelector(".face.back").scrollTop=0;
+  // size the front character to fit
+  const fh=document.getElementById("frontHanzi");
+  const n=[...card.hanzi].length;
+  fh.style.fontSize = n>=5?"58px": n===4?"72px": n===3?"92px": n===2?"118px":"150px";
+  // actions
+  document.getElementById("revealBtn").classList.remove("hidden");
+  document.getElementById("gradeBtns").classList.remove("show");
+  // progress
+  const done=session.reviewed, left=session.queue.length;
+  document.getElementById("rLeft").textContent=left;
+  document.getElementById("rprogBar").style.width=(done/(done+left)*100||0)+"%";
+}
+function flip(){
+  if(session.flipped)return;
+  session.flipped=true;
+  document.getElementById("card").classList.add("flipped");
+  document.getElementById("revealBtn").classList.add("hidden");
+  document.getElementById("gradeBtns").classList.add("show");
+}
+function markStudyDay(){
+  if(state.lastStudyDate!==todayStr()){
+    if(state.lastStudyDate===yesterdayStr()) state.streak=(state.streak||0)+1;
+    else state.streak=1;
+    state.lastStudyDate=todayStr();
+  }
+}
+function grade(correct){
+  if(!session||!session.flipped)return;
+  markStudyDay();
+  const hanzi=session.queue[0];
+  const cd=state.cards[hanzi];
+  const t=now();
+  let requeue=false;
+  if(cd.s==="new"||cd.s==="learning"){
+    if(cd.s==="new"){ cd.s="learning"; cd.step=0; state.daily.newDone++; session.newLearned++; }
+    if(correct){
+      cd.step++;
+      if(cd.step>=STEPS.length){ cd.s="review"; cd.ivl=1; cd.reps++; cd.due=t+DAY; requeue=false; }
+      else { cd.due=t+STEPS[cd.step]*MIN; requeue=true; }
+    }else{
+      cd.step=0; cd.due=t+STEPS[0]*MIN; requeue=true;
+    }
+  }else{ // review
+    if(correct){
+      cd.reps++;
+      cd.ivl=Math.max(cd.ivl+1, Math.round(cd.ivl*cd.ease));
+      cd.due=t+cd.ivl*DAY; requeue=false;
+    }else{
+      cd.lapses++; cd.ease=Math.max(1.3,cd.ease-0.2); cd.ivl=1; cd.due=t+DAY; requeue=true;
+    }
+  }
+  session.reviewed++; if(correct)session.correct++;
+  state.daily.reviewedToday++;
+  session.queue.shift();
+  if(requeue){ const pos=Math.min(session.queue.length, 5); session.queue.splice(pos,0,hanzi); }
+  saveState();
+  nextCard();
+}
+function finishSession(){
+  document.getElementById("dnReviewed").textContent=session?session.reviewed:0;
+  const acc=session&&session.reviewed?Math.round(session.correct/session.reviewed*100):0;
+  document.getElementById("dnAcc").textContent=acc+"%";
+  document.getElementById("dnNew").textContent=session?session.newLearned:0;
+  const sub=document.getElementById("doneSub");
+  sub.textContent = acc>=90?"Excellent recall — 太棒了!": acc>=70?"Solid work — keep it up.":"Repetition is the secret. Come back soon.";
+  session=null; show("doneScreen");
+}
+function quitSession(){ session=null; renderHome(); show("home"); }
+
+/* ===== speech ===== */
+function speak(text){
+  try{
+    if(!("speechSynthesis"in window))return;
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang="zh-CN"; u.rate=0.85;
+    const v=speechSynthesis.getVoices().find(v=>/zh|chinese/i.test(v.lang+v.name));
+    if(v)u.voice=v;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* ===== export / import / reset ===== */
+function exportData(){
+  try{
+    const blob=new Blob([JSON.stringify(state)],{type:"application/json"});
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download="table-mandarin-progress.json";
+    document.body.appendChild(a); a.click(); a.remove();
+    toast("Progress backed up");
+  }catch(e){toast("Could not export here");}
+}
+function importData(file){
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const obj=JSON.parse(r.result);
+      if(!obj.cards)throw 0;
+      state=obj;
+      CARDS.forEach(c=>{ if(!state.cards[c.hanzi]) state.cards[c.hanzi]={s:"new",step:0,ease:2.5,ivl:0,due:0,reps:0,lapses:0}; });
+      if(!state.settings)state.settings={newPerDay:15};
+      if(!state.daily)state.daily={date:todayStr(),newDone:0,reviewedToday:0};
+      rollDaily(); saveState(); renderHome(); toast("Progress restored");
+    }catch(e){toast("That file didn't look right");}
+  };
+  r.readAsText(file);
+}
+function resetAll(){
+  if(!confirm("Reset all progress and start over? This cannot be undone."))return;
+  state=freshState(); saveState(); renderHome(); toast("Progress reset");
+}
+
+/* ===== events ===== */
+function bind(){
+  document.getElementById("startBtn").onclick=()=>startSession(buildDueQueue());
+  document.getElementById("learnNewChip").onclick=()=>startSession(cramNew(10));
+  document.getElementById("reviewEarlyChip").onclick=()=>startSession(cramReview(20));
+  document.getElementById("card").onclick=flip;
+  document.getElementById("revealBtn").onclick=(e)=>{e.stopPropagation();flip();};
+  document.getElementById("missBtn").onclick=(e)=>{e.stopPropagation();grade(false);};
+  document.getElementById("gotBtn").onclick=(e)=>{e.stopPropagation();grade(true);};
+  document.getElementById("speakBtn").onclick=(e)=>{e.stopPropagation();speak(session?session.queue[0]:document.getElementById("backHanzi").textContent);};
+  document.getElementById("quitBtn").onclick=quitSession;
+  document.getElementById("doneHomeBtn").onclick=()=>{renderHome();show("home");};
+
+  document.getElementById("setBtn").onclick=()=>{document.getElementById("settingsPanel").classList.toggle("hidden");};
+  document.getElementById("npdMinus").onclick=()=>{state.settings.newPerDay=Math.max(5,state.settings.newPerDay-5);saveState();renderHome();};
+  document.getElementById("npdPlus").onclick=()=>{state.settings.newPerDay=Math.min(40,state.settings.newPerDay+5);saveState();renderHome();};
+  document.getElementById("exportBtn").onclick=exportData;
+  document.getElementById("importBtn").onclick=()=>document.getElementById("importFile").click();
+  document.getElementById("importFile").onchange=(e)=>{if(e.target.files[0])importData(e.target.files[0]);e.target.value="";};
+  document.getElementById("resetBtn").onclick=resetAll;
+
+  document.addEventListener("keydown",(e)=>{
+    if(!document.getElementById("review").classList.contains("active"))return;
+    if(e.code==="Space"){e.preventDefault();if(!session.flipped)flip();}
+    else if(e.key==="1"&&session.flipped)grade(false);
+    else if(e.key==="2"&&session.flipped)grade(true);
+  });
+}
+
+/* boot */
+loadState();
+document.getElementById("brandSub").textContent="Menu & market flashcards · "+TOTAL+" words";
+bind();
+renderHome();
+if(!Store.persistent){
+  toast("Preview mode — download the file to save progress");
+}
+if("speechSynthesis"in window){ speechSynthesis.onvoiceschanged=()=>{}; }
+</script>
+</body>
+</html>
